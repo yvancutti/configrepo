@@ -1,0 +1,33 @@
+server.port: 7003
+server.error.include-message: always
+app.message: hello from stock producer
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: "http://${app.eureka-server}:8761/eureka/"
+    initialInstanceInfoReplicationIntervalSeconds: 5
+    registryFetchIntervalSeconds: 5
+  instance:
+    leaseRenewalIntervalInSeconds: 5
+    leaseExpirationDurationInSeconds: 5
+
+spring.cloud.stream:
+  function:
+    definition: stockProducer
+  bindings:
+    stockProducer-out-0:
+      destination: stock-usd-topic
+      producer:
+        use-native-encoding: true
+  kafka:
+    bindings:
+      stockProducer-out-0:
+        producer:
+          configuration:
+            key.serializer: org.apache.kafka.common.serialization.StringSerializer
+            value.serializer: org.apache.kafka.common.serialization.DoubleSerializer
+
+logging:
+  level:
+    com.example: debug

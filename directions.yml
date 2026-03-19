@@ -1,0 +1,14 @@
+server.port: 7002
+server.error.include-message: always
+app.message: hello from directions
+
+eureka:
+    client:
+        serviceUrl:
+            defaultZone: "http://${app.eureka-server}:8761/eureka/"
+
+        initialInstanceInfoReplicationIntervalSeconds: 5
+        registryFetchIntervalSeconds: 5
+    instance:
+      leaseRenewalIntervalInSeconds: 5
+      leaseExpirationDurationInSeconds: 5

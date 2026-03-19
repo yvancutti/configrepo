@@ -1,0 +1,42 @@
+server.port: 7005
+server.error.include-message: always
+app.message: hello from stock consumer
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: "http://${app.eureka-server}:8761/eureka/"
+    initialInstanceInfoReplicationIntervalSeconds: 5
+    registryFetchIntervalSeconds: 5
+  instance:
+    leaseRenewalIntervalInSeconds: 5
+    leaseExpirationDurationInSeconds: 5
+
+spring.cloud.stream:
+  function:
+    definition: usdConsumer;eurConsumer
+  bindings:
+    usdConsumer-in-0:
+      destination: stock-usd-topic
+      consumer:
+        use-native-decoding: true
+    eurConsumer-in-0:
+      destination: stock-eur-topic
+      consumer:
+        use-native-decoding: true
+  kafka:
+    bindings:
+      usdConsumer-in-0:
+        consumer:
+          configuration:
+            key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value.deserializer: org.apache.kafka.common.serialization.DoubleDeserializer
+      eurConsumer-in-0:
+        consumer:
+          configuration:
+            key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value.deserializer: org.apache.kafka.common.serialization.DoubleDeserializer
+
+logging:
+  level:
+    com.example: debug

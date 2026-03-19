@@ -1,0 +1,26 @@
+server.port: 7004
+server.error.include-message: always
+app.message: hello from stock processor
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: "http://${app.eureka-server}:8761/eureka/"
+    initialInstanceInfoReplicationIntervalSeconds: 5
+    registryFetchIntervalSeconds: 5
+  instance:
+    leaseRenewalIntervalInSeconds: 5
+    leaseExpirationDurationInSeconds: 5
+
+spring.cloud.stream:
+    function:
+        definition: usdToEurProcessor
+    bindings:
+        usdToEurProcessor-in-0:
+            destination: stock-usd-topic
+        usdToEurProcessor-out-0:
+            destination: stock-eur-topic
+
+logging:
+  level:
+    com.example: debug

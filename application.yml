@@ -1,0 +1,13 @@
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+
+app.eureka-server: localhost
+logback.destination.host: localhost
+logback.destination.port: 5000
+
+---
+spring.config.activate.on-profile: docker
+app.eureka-server: eureka
+logback.destination.host: logstash

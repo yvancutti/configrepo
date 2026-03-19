@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+eureka:
+    client:
+        serviceUrl:
+            defaultZone: "http://${app.eureka-server}:8761/eureka/"
+
+        initialInstanceInfoReplicationIntervalSeconds: 5
+        registryFetchIntervalSeconds: 5
+    instance:
+      leaseRenewalIntervalInSeconds: 5
+      leaseExpirationDurationInSeconds: 5
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        # MICROSERVICIO customers
+        - id: customers
+          uri: lb://customers
+          predicates:
+            - Path=/customers/**
+        # MICROSERVICIO directions
+        - id: directions
+          uri: lb://directions
+          predicates:
+            - Path=/directions/**
+
+        # Eureka
+        - id: eureka-api
+          uri: http://localhost:8761
+          predicates:
+            - Path=/eureka/api/{segment}
+          filters:
+            - SetPath=/eureka/{segment}
+
+        - id: eureka-web-start
+          uri: http://localhost:8761
+          predicates:
+            - Path=/eureka/web
+          filters:
+            - SetPath=/
+
+        - id: eureka-web-other
+          uri: http://localhost:8761
+          predicates:
+            - Path=/eureka/**
